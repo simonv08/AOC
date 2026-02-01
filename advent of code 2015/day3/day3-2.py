@@ -16,11 +16,11 @@ moves = {
 for i, direction in enumerate(directions):
     dx, dy = moves[direction]
     
-    if i % 2 == 0:  # Even index: Santa's turn
+    if i % 2 == 0:
         santa_x += dx
         santa_y += dy
         visited.add((santa_x, santa_y))
-    else:  # Odd index: Robo-Santa's turn
+    else:  
         robo_x += dx
         robo_y += dy
         visited.add((robo_x, robo_y))

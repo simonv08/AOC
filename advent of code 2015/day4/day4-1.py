@@ -11,7 +11,7 @@ while True:
     hash_result = hashlib.md5(to_hash.encode()).hexdigest()
     
     
-    if hash_result.startswith('000000'):
+    if hash_result.startswith('00000'):
         print(f"{number}")
         print(f"Hash: {hash_result}")
         break
