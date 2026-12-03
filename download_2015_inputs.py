@@ -10,10 +10,34 @@ DAYS = range(10, 26)
 BASE_DIR = Path(__file__).parent / f"advent of code {YEAR}"
 
 
+def session_from_env_file() -> str | None:
+    env_path = Path(__file__).with_name(".env")
+    if not env_path.exists():
+        return None
+
+    for line in env_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line.removeprefix("export ").lstrip()
+        key, separator, value = line.partition("=")
+        if separator and key.strip() == "AOC_SESSION":
+            value = value.strip()
+            if value[:1] in {"'", '"'}:
+                if value[-1:] != value[:1]:
+                    raise ValueError("Malformed AOC_SESSION entry in .env")
+                value = value[1:-1]
+            return value or None
+    return None
+
+
 def download_inputs() -> None:
-    session = os.environ.get("AOC_SESSION")
+    session = os.environ.get("AOC_SESSION") or session_from_env_file()
     if not session:
-        raise RuntimeError("Set AOC_SESSION to a rotated Advent of Code session token first")
+        raise RuntimeError(
+            "Set AOC_SESSION in the environment or workspace .env file first"
+        )
 
     requested = 0
     for day in DAYS:
