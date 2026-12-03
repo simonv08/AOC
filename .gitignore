@@ -1,0 +1,19 @@
+# Secrets & session tokens
+.env
+.env.*
+
+# Advent of Code personal puzzle inputs & cached prompts (AoC asks not to share inputs publicly)
+**/day*.txt
+**/example.txt
+**/prompt.md
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# VS Code local workspace state (optional — keep if you don't want personal editor settings tracked)
+.vscode/
