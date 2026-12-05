@@ -1,1 +1,5 @@
-# Placeholder for Advent of Code 2015 Day 25 Part 2
+import time
+
+t0 = time.perf_counter()
+ans = "No Part 2 puzzle"
+print(f"{ans} ({(time.perf_counter() - t0) * 1000:.2f} ms)")
